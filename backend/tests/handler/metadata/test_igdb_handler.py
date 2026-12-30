@@ -1380,6 +1380,15 @@ class TestGetPlatform:
             "family_name": "Microsoft",
             "family_slug": "microsoft",
         }
+        assert handler.get_platform("winnt") == {
+            "igdb_id": None,
+            "slug": "winnt",
+            "category": "Operating System",
+            "family_name": "Microsoft",
+            "family_slug": "microsoft",
+        }
+        assert handler.get_platform("macosx")["family_slug"] == "apple"
+        assert handler.get_platform("mac-classic")["igdb_id"] is None
 
     def test_an_unlisted_platform_family_overrides_its_siblings(
         self, handler: IGDBHandler

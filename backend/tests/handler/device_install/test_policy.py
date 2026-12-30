@@ -49,7 +49,25 @@ class TestFileSelection:
 
 
 class TestPlatformExclusion:
-    @pytest.mark.parametrize("slug", ["win", "win3x", "win9x", "windows-apps", "WIN"])
+    @pytest.mark.parametrize(
+        "slug",
+        [
+            "win",
+            "win3x",
+            "win9x",
+            "winnt",
+            "windows-apps",
+            "mac-classic",
+            "macosx",
+            "netware",
+            "lantastic",
+            "network-os",
+            "nextstep",
+            "unix",
+            "solaris",
+            "WIN",
+        ],
+    )
     def test_windows_platforms_are_excluded_by_default(self, slug):
         assert not is_installable_platform(slug)
 

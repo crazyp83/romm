@@ -67,6 +67,7 @@ def test_supported_platforms_include_doom(client, access_token):
 
     slugs = {p["slug"] for p in response.json()}
     assert "doom" in slugs
+    assert {"winnt", "mac-classic", "macosx", "network-os"} <= slugs
 
 
 def test_update_platform_custom_name(client, access_token, platform):
