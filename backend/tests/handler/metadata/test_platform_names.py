@@ -28,6 +28,12 @@ def test_resolves_an_unknown_slug_to_its_title() -> None:
     assert resolve_platform_name("my-console") == "My Console"
 
 
+def test_os_platforms_use_their_builtin_names() -> None:
+    assert resolve_platform_name("winnt") == "Windows NT"
+    assert resolve_platform_name("macosx") == "Mac OS X"
+    assert resolve_platform_name("mac-classic") == "Classic Mac OS"
+
+
 def test_collects_other_providers_names_once() -> None:
     names = platform_alternative_names("genesis")
 

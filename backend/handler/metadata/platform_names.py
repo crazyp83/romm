@@ -16,6 +16,19 @@ from handler.metadata import (
 )
 from utils.platform_slugs import UniversalPlatformSlug as UPS
 
+# Built-in names for platforms no metadata provider lists.
+BUILTIN_PLATFORM_NAMES: dict[str, str] = {
+    UPS.LANTASTIC: "LANtastic",
+    UPS.MAC_CLASSIC: "Classic Mac OS",
+    UPS.MACOSX: "Mac OS X",
+    UPS.NETWARE: "Novell NetWare",
+    UPS.NETWORK_OS: "Network OS",
+    UPS.NEXTSTEP: "NeXTSTEP",
+    UPS.SOLARIS: "Solaris",
+    UPS.UNIX: "Unix",
+    UPS.WINNT: "Windows NT",
+}
+
 # Providers in the order a platform's name is resolved from them.
 _NAME_PROVIDERS = (
     meta_igdb_handler,
@@ -47,8 +60,11 @@ def _provider_names(slug: str) -> list[str]:
 
 @functools.cache
 def resolve_platform_name(slug: str) -> str:
-    """The first provider's name for the platform, or else the slug in title case."""
-    return next(iter(_provider_names(slug)), slug.replace("-", " ").title())
+    """The first provider's name for the platform, a built-in name, or the slug in title case."""
+    return next(
+        iter(_provider_names(slug)),
+        BUILTIN_PLATFORM_NAMES.get(slug, slug.replace("-", " ").title()),
+    )
 
 
 @functools.cache

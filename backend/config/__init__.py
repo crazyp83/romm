@@ -501,7 +501,8 @@ DEVICE_INSTALL_REQUEST_TTL_DAYS: Final[int] = safe_int(
 DEVICE_INSTALL_EXCLUDED_PLATFORM_SLUGS: Final[frozenset[str]] = frozenset(
     slug.lower()
     for slug in _get_env_set(
-        "DEVICE_INSTALL_EXCLUDED_PLATFORM_SLUGS", "win,win3x,win9x,windows-apps"
+        "DEVICE_INSTALL_EXCLUDED_PLATFORM_SLUGS",
+        "win,win3x,win9x,winnt,windows-apps,mac-classic,macosx,netware,lantastic,network-os,nextstep,unix,solaris",
     )
 )
 
